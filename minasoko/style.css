@@ -17,3 +17,4 @@ nav, footer { max-width: 720px; margin: 0 auto; padding: 16px; font-size: .92rem
 nav { padding-bottom: 0; }
 nav a { margin-right: 16px; }
 footer { padding-top: 0; color: var(--sub); }
+nav .lang { float: right; margin-right: 0; }
