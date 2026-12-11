@@ -65,6 +65,7 @@ img{max-width:100%;display:block}
 /* ロゴ画像（PixelLabで作成したドット絵。整数倍で拡大してくっきり見せる） */
 .logo img,.hero-reflect img{display:block;margin:0 auto;width:min(424px,80vw);height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
 .hero-reflect img{opacity:.45;filter:hue-rotate(-60deg) saturate(1.4)}
+@media (max-width:640px){.logo img,.hero-reflect img{width:64vw}.hero-copy p{max-width:66vw;font-size:13px}}
 @keyframes lamp{50%{box-shadow:0 0 4px var(--violet);opacity:.75}}
 /* X */
 .x-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
@@ -173,11 +174,11 @@ footer{position:relative;padding:44px 0 56px;border-top:4px solid transparent;bo
   <div class="hero-shade"></div>
   <div class="hero-copy">
     <span class="label">INDIE GAMES FOR iPHONE</span>
-    <h1 class="logo"><img src="img/hogames_logo.png" alt="HoGames" width="106" height="29"></h1>
-    <p>ドット絵でつくる、ちいさな物語のゲーム。</p>
+    <h1 class="logo"><img src="img/hogames_logo.png?v=20261212" alt="HoGames" width="106" height="29"></h1>
+    <p>ドット絵でつくる、<span style="display:inline-block">ちいさな物語のゲーム。</span></p>
   </div>
   <div class="hero-water" aria-hidden="true"></div>
-  <div class="hero-reflect" aria-hidden="true"><img src="img/hogames_logo.png" alt="" width="106" height="29"></div>
+  <div class="hero-reflect" aria-hidden="true"><img src="img/hogames_logo.png?v=20261212" alt="" width="106" height="29"></div>
   <a class="dive" href="#games">ゲームを見る<b></b></a>
 </div>
 
@@ -298,7 +299,7 @@ const P='img/hero/',H=300,PAD=4;
 const LIGHTS=[[75,64,0],[123,21,1],[158,32,2],[194,39,3],[251,10,4],[265,84,5],[322,5,6],[348,32,7],[357,8,8],[393,42,9],[451,87,10],[469,61,11]],FL={"fade_in":0.3,"hold":0.45,"fade_out":0.6,"period_min":1.5,"period_max":3.0};
 const N=['sky','far','near','fog','ground','avf','mio'];
 const IM={};let left=0;
-const add=k=>{left++;const i=new Image();i.onload=()=>{left--;if(!left)start();};i.src=P+k+'.png';IM[k]=i;};
+const add=k=>{left++;const i=new Image();i.onload=()=>{left--;if(!left)start();};i.src=P+k+'.png?v=20261212';IM[k]=i;};
 ['up','dn'].forEach(p=>N.forEach(n=>add(p+'_'+n)));add('water_tint');add('water_line');
 // 星ごとに、ばらばらの周期でまたたく
 const B={};LIGHTS.forEach(l=>{B[l[2]]=B[l[2]]||{per:FL.period_min+Math.random()*(FL.period_max-FL.period_min),ph:Math.random()*3};});
