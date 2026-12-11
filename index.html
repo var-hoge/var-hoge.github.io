@@ -45,8 +45,6 @@ img{max-width:100%;display:block}
   background:#0d0c22;--bx:50%}
 .hero-cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;z-index:0}
 .hero-water{position:absolute;left:0;right:0;top:50%;height:0;z-index:2;box-shadow:0 0 16px 1px rgba(143,132,255,.45)}
-.hero-water::after{content:"";position:absolute;left:50%;top:50%;width:min(70vw,640px);height:26px;transform:translate(-50%,-50%);border:2px solid rgba(191,196,255,.35);border-radius:50%;animation:ripple 4.5s ease-out infinite}
-@keyframes ripple{from{width:40px;height:4px;opacity:.9}to{width:min(80vw,760px);height:40px;opacity:0}}
 .hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,10,26,.55) 0%,rgba(11,10,26,0) 28%,rgba(11,10,26,0) 60%,var(--deep) 100%)}
 .hero-copy{position:absolute;z-index:3;left:0;right:0;top:50%;transform:translateY(-100%);padding-bottom:clamp(26px,5vh,54px);text-align:center}
 .hero-copy .label{display:inline-block;font-size:13px;letter-spacing:.2em;color:var(--teal);border:1px solid rgba(111,214,207,.45);padding:2px 12px;margin-bottom:16px;background:rgba(8,10,24,.5)}
@@ -64,6 +62,9 @@ img{max-width:100%;display:block}
 /* ロゴのアニメーション：雫のように1文字ずつ落ちて、水面に浮かぶように揺れ、ときどき光が走る */
 .logo{filter:drop-shadow(0 0 18px rgba(143,132,255,.55)) drop-shadow(0 4px 0 #120f2b);text-shadow:none!important}
 .brand i{animation:lamp 3s ease-in-out infinite}
+/* ロゴ画像（PixelLabで作成したドット絵。整数倍で拡大してくっきり見せる） */
+.logo img,.hero-reflect img{display:block;margin:0 auto;width:min(424px,80vw);height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+.hero-reflect img{opacity:.45;filter:hue-rotate(-60deg) saturate(1.4)}
 @keyframes lamp{50%{box-shadow:0 0 4px var(--violet);opacity:.75}}
 /* X */
 .x-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
@@ -172,11 +173,11 @@ footer{position:relative;padding:44px 0 56px;border-top:4px solid transparent;bo
   <div class="hero-shade"></div>
   <div class="hero-copy">
     <span class="label">INDIE GAMES FOR iPHONE</span>
-    <h1 class="logo" aria-label="HoGames"><span style="--i:0">H</span><span style="--i:1">o</span><span style="--i:2">G</span><span style="--i:3">a</span><span style="--i:4">m</span><span style="--i:5">e</span><span style="--i:6">s</span></h1>
+    <h1 class="logo"><img src="img/hogames_logo.png" alt="HoGames" width="106" height="29"></h1>
     <p>ドット絵でつくる、ちいさな物語のゲーム。</p>
   </div>
   <div class="hero-water" aria-hidden="true"></div>
-  <div class="hero-reflect" aria-hidden="true"><span style="--i:0">H</span><span style="--i:1">o</span><span style="--i:2">G</span><span style="--i:3">a</span><span style="--i:4">m</span><span style="--i:5">e</span><span style="--i:6">s</span></div>
+  <div class="hero-reflect" aria-hidden="true"><img src="img/hogames_logo.png" alt="" width="106" height="29"></div>
   <a class="dive" href="#games">ゲームを見る<b></b></a>
 </div>
 
@@ -289,20 +290,20 @@ footer{position:relative;padding:44px 0 56px;border-top:4px solid transparent;bo
   </div>
 </footer>
 <script>
-/* ヒーロー：水底の少女の素材で描く雨の町と、水面に映るもうひとつの町 */
+/* ヒーロー：PixelLabで描いた星空の町と、水面に映るもうひとつの町 */
 (()=>{
 const cv=document.querySelector('.hero-cv');if(!cv||!cv.getContext)return;
 const hero=cv.parentElement,g=cv.getContext('2d'),off=document.createElement('canvas'),og=off.getContext('2d');
 const P='img/hero/',H=300,PAD=4;
-const LIGHTS=[[1,51,1],[18,51,1],[45,96,3],[72,96,3],[82,43,4],[117,43,4],[160,71,6],[194,71,6],[291,58,10],[317,58,10],[359,48,12],[395,48,12],[400,57,13],[434,57,13],[458,67,15],[482,67,15],[492,66,16],[511,66,16],[516,43,17],[536,43,17],[541,54,18],[558,54,18],[563,71,19],[590,71,19],[632,95,21],[652,95,21],[658,64,22],[685,64,22],[695,76,23],[722,76,23],[769,60,25],[790,60,25],[796,89,26],[827,89,26],[875,53,28],[896,53,28],[906,61,29],[939,61,29]],FL={"fade_in":0.3,"hold":0.45,"fade_out":0.6,"period_min":1.5,"period_max":3.0};
-const N=['sky','far','near','fog','ground','avf','rain_layer_far','rain_layer_near','rain_hit','rain_ripple'];
+const LIGHTS=[[75,64,0],[123,21,1],[158,32,2],[194,39,3],[251,10,4],[265,84,5],[322,5,6],[348,32,7],[357,8,8],[393,42,9],[451,87,10],[469,61,11]],FL={"fade_in":0.3,"hold":0.45,"fade_out":0.6,"period_min":1.5,"period_max":3.0};
+const N=['sky','far','near','fog','ground','avf','mio'];
 const IM={};let left=0;
 const add=k=>{left++;const i=new Image();i.onload=()=>{left--;if(!left)start();};i.src=P+k+'.png';IM[k]=i;};
 ['up','dn'].forEach(p=>N.forEach(n=>add(p+'_'+n)));add('water_tint');add('water_line');
-// 建物ごとに、ばらばらの周期で点滅（同じ建物の両角はそろえる）
+// 星ごとに、ばらばらの周期でまたたく
 const B={};LIGHTS.forEach(l=>{B[l[2]]=B[l[2]]||{per:FL.period_min+Math.random()*(FL.period_max-FL.period_min),ph:Math.random()*3};});
 const level=u=>{const a=FL.fade_in,h=FL.hold,o=FL.fade_out;if(u<a)return Math.sin(u/a*Math.PI/2);if(u<a+h)return 1;if(u<a+h+o)return Math.pow(1-(u-a-h)/o,1.6);return 0;};
-let W=480,cam=0,Z=1,dt=1/60;const SPEED=8;/* 地面が1秒に動くドット数 */const hits={up:[],dn:[]},rips=[];
+let W=480,cam=0,Z=1,dt=1/60;const SPEED=10;/* 地面が1秒に動くドット数 */
 // 画面の解像度で描き、背景を1ドットより細かい単位で動かして滑らかにする
 function resize(){const sc=hero.clientHeight/H;W=Math.ceil(hero.clientWidth/sc);Z=Math.max(1,Math.min(4,Math.round(sc*(devicePixelRatio||1))));
  cv.width=W*Z;cv.height=H*Z;off.width=(W+PAD*2)*Z;off.height=150*Z;g.setTransform(Z,0,0,Z,0,0);og.setTransform(Z,0,0,Z,0,0);
@@ -312,25 +313,20 @@ const wrap=(v,w)=>((v%w)+w)%w,snap=v=>Math.round(v*Z)/Z;
 function strip(c,img,cx,w,y,x1){cx=snap(cx);for(let x=-wrap(cx,img.width);x<x1;x+=img.width)c.drawImage(img,x,y);}
 function world(c,p,t,ox,w){
  c.clearRect(0,0,w,150);const cx=cam-ox,m=t*SPEED,X=k=>cx-m*k;
- strip(c,IM[p+'_sky'],X(.08),w,0,w);strip(c,IM[p+'_far'],X(.3),w,0,w);
- for(let x0=-wrap(snap(X(.3)),960);x0<w;x0+=960)for(const l of LIGHTS){const b=B[l[2]],f=Math.round(level((t+b.ph)%b.per)*7);if(f>0)c.drawImage(IM[p+'_avf'],16*f,0,16,16,x0+l[0]-7,l[1]-7,16,16);}
- strip(c,IM[p+'_near'],X(.6),w,0,w);strip(c,IM[p+'_fog'],X(.8)-t*3,w,94,w);strip(c,IM[p+'_ground'],X(1),w,134,w);
- for(const [lay,sp,dx] of [[IM[p+'_rain_layer_far'],150,-90],[IM[p+'_rain_layer_near'],270,-162]]){
-  const oy=Math.round((t*sp)%128),oxr=Math.round(wrap(t*dx,128));
-  for(let y=-128;y<150;y+=128)for(let x=-128;x<w;x+=128)c.drawImage(lay,x+oxr,y+oy);}
- const Hs=hits[p];if(Math.random()<15*dt*w/480)Hs.push({x:Math.random()*w,t});
- for(let i=Hs.length-1;i>=0;i--){const f=Math.floor((t-Hs[i].t)*12);if(f>2||f<0){Hs.splice(i,1);continue;}c.drawImage(IM[p+'_rain_hit'],8*f,0,8,6,Math.round(Hs[i].x),129,8,6);}}
+ strip(c,IM[p+'_sky'],X(.08),w,0,w);
+ const sw=IM[p+'_sky'].width;for(let x0=-wrap(snap(X(.08)),sw);x0<w;x0+=sw)for(const l of LIGHTS){const b=B[l[2]],f=Math.round(level((t+b.ph)%b.per)*7);if(f>0)c.drawImage(IM[p+'_avf'],16*f,0,16,16,x0+l[0]-7,l[1]-7,16,16);}
+ // 建物の足元が道（y=134〜）に隠れないよう、上にずらして描く
+ strip(c,IM[p+'_far'],X(.3),w,-10,w);
+ strip(c,IM[p+'_near'],X(.6),w,-16,w);strip(c,IM[p+'_fog'],X(.8)-t*3,w,94,w);strip(c,IM[p+'_ground'],X(1),w,134,w);
+ // 澪：画面の右寄りで左へ歩く（町が右へ流れるので、左へ進んで見える）
+ const mf=Math.floor(t*6)%8,mx=(W<300?W-40:Math.round(W*.87)-24)+ox;c.drawImage(IM[p+'_mio'],48*mf,0,48,66,mx,82,48,66);
+}
 function draw(t){
  // 水面の下：同じ形の町を、水底の色で逆さまに映して揺らす
  world(og,'dn',t,PAD,W+PAD*2);g.clearRect(0,0,W,H);
  for(let r=0;r<150;r++){const o=r<2?0:Math.round(Math.sin(t*2.2+r*0.45)*(r<30?0.6:1.4));g.drawImage(off,(PAD-o)*Z,(149-r)*Z,W*Z,Z,0,150+r,W,1);}
  for(let x=0;x<W;x+=480)g.drawImage(IM.water_tint,x,150);
  g.fillStyle='rgba(3,8,20,.78)';g.fillRect(0,270,W,30);
- // 水面に落ちる雨粒の波紋
- if(Math.random()<10*dt*W/480)rips.push({x:Math.random()*W,y:154+Math.pow(Math.random(),1.8)*70,t});
- for(let i=rips.length-1;i>=0;i--){const R=rips[i],f=Math.floor((t-R.t)*10);if(f>3||f<0){rips.splice(i,1);continue;}
-  g.globalAlpha=Math.max(.25,1-(R.y-154)/80);g.drawImage(IM.up_rain_ripple,12*f,0,12,4,Math.round(R.x),Math.round(R.y),12,4);}
- g.globalAlpha=1;
  // 水面の上
  g.save();g.beginPath();g.rect(0,0,W,150);g.clip();world(g,'up',t,0,W);g.restore();
  for(let x=0;x<W;x+=16)g.drawImage(IM.water_line,16*(Math.floor(t*6)%4),0,16,4,x,149,16,4);}
