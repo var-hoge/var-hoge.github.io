@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HoGames — ドット絵の小さなゲームたち</title>
-<meta name="description" content="HoGames は、iPhone 向けのドット絵ゲームを個人で開発しています。『水底の少女』『影の街』『ゆるっと釣り図鑑』を配信中。">
+<title>HoGames — 日々に灯る、ひととき。</title>
+<meta name="description" content="日々に灯る、ひととき。HoGames は、ふとした瞬間に思い出すゲームを個人で開発しています。iPhone 向けに『水底の少女』『影の街』『ゆるっと釣り図鑑』を配信中、Meta Quest 向けに『U &amp; Me』を開発中です。">
 <meta name="theme-color" content="#0b0a1a">
 <meta property="og:type" content="website">
-<meta property="og:title" content="HoGames — ドット絵の小さなゲームたち">
-<meta property="og:description" content="iPhone 向けのドット絵ゲームを個人で開発しています。『水底の少女』『影の街』『ゆるっと釣り図鑑』を配信中。">
+<meta property="og:title" content="HoGames — 日々に灯る、ひととき。">
+<meta property="og:description" content="ふとした瞬間に、思い出すゲームを。iPhone 向けに『水底の少女』『影の街』『ゆるっと釣り図鑑』を配信中、Meta Quest 向けに『U &amp; Me』を開発中です。">
 <meta property="og:image" content="img/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="img/hogames_favicon_32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="img/hogames_favicon_64.png">
 <link rel="apple-touch-icon" href="img/hogames_touch_icon.png">
 <style>
-@font-face{font-family:"DotGothic16";src:url("fonts/DotGothic16-sub.woff2?v=20261212") format("woff2");font-display:swap}
+@font-face{font-family:"DotGothic16";src:url("fonts/DotGothic16-sub.woff2?v=20261212b") format("woff2");font-display:swap}
 :root{
   --ink:#eceaf8; --muted:#a9a6c8; --faint:#6f6c93;
   --night:#0b0a1a; --deep:#080a18; --line:#bfc4ff;
@@ -51,6 +51,8 @@ img{max-width:100%;display:block}
 .hero-copy .label{display:inline-block;font-size:13px;letter-spacing:.2em;color:var(--teal);border:1px solid rgba(111,214,207,.45);padding:2px 12px;margin-bottom:16px;background:rgba(8,10,24,.5)}
 .hero-copy h1{margin:0;font-weight:400;font-size:clamp(40px,9vw,88px);letter-spacing:.06em;line-height:1.1;text-shadow:0 0 24px rgba(143,132,255,.55),0 4px 0 #120f2b}
 .hero-copy p{margin:14px auto 0;display:inline-block;padding:2px 12px;background:rgba(11,10,26,.55);max-width:30em;font-size:clamp(14px,2.2vw,18px);color:#d9d6ef;text-shadow:0 2px 8px #000}
+.hero-copy .tagline{font-size:clamp(17px,2.6vw,22px);letter-spacing:.12em;color:#eceaf8}
+.hero-copy .sub{display:table;margin:8px auto 0;font-size:clamp(12px,1.6vw,14px);letter-spacing:.06em;color:#a9a6c8}
 /* 水に映るタイトル */
 .hero-reflect{position:absolute;z-index:3;left:0;right:0;top:calc(50% + 10px);text-align:center;pointer-events:none;
   font-size:clamp(40px,9vw,88px);letter-spacing:.06em;line-height:1.1;color:rgba(111,214,207,.32);transform:scaleY(-1);filter:blur(1px);
@@ -66,7 +68,7 @@ img{max-width:100%;display:block}
 /* ロゴ画像（PixelLabで作成したドット絵。整数倍で拡大してくっきり見せる） */
 .logo img,.hero-reflect img{display:block;margin:0 auto;width:min(424px,80vw);height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
 .hero-reflect img{opacity:.45;filter:hue-rotate(-60deg) saturate(1.4)}
-@media (max-width:640px){.logo img,.hero-reflect img{width:64vw}.hero-copy p{max-width:66vw;font-size:13px}}
+@media (max-width:640px){.logo img,.hero-reflect img{width:64vw}.hero-copy p{max-width:66vw;font-size:13px}.hero-copy .tagline{font-size:16px}.hero-copy .sub{font-size:12px}}
 @keyframes lamp{50%{box-shadow:0 0 4px var(--violet);opacity:.75}}
 /* X */
 .x-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
@@ -216,9 +218,10 @@ main>section{position:relative;z-index:1}
   <div class="hero-shade"></div>
   <div class="hero-dive" aria-hidden="true"></div>
   <div class="hero-copy">
-    <span class="label">INDIE GAMES FOR iPHONE</span>
+    <span class="label">INDIE GAMES</span>
     <h1 class="logo"><img src="img/hogames_logo.png?v=20261212" alt="HoGames" width="106" height="29"></h1>
-    <p>ドット絵でつくる、<span style="display:inline-block">ちいさな物語のゲーム。</span></p>
+    <p class="tagline">日々に灯る、<span style="display:inline-block">ひととき。</span></p>
+    <p class="sub">ふとした瞬間に、<span style="display:inline-block">思い出すゲームを。</span></p>
   </div>
   <div class="hero-water" aria-hidden="true"></div>
   <div class="hero-reflect" aria-hidden="true"><img src="img/hogames_logo.png?v=20261212" alt="" width="106" height="29"></div>
@@ -235,13 +238,13 @@ main>section{position:relative;z-index:1}
         <article class="game feature uandme" aria-labelledby="g4">
           <div class="key" role="img" aria-label="U &amp; Me の画面（夜空の下のユーちゃん）"></div>
           <div class="body">
-            <div class="icon"><img src="img/uandme_icon.png?v=20261212" alt="U &amp; Meのアイコン" width="132" height="132" loading="lazy"></div>
+            <div class="icon"><img src="img/uandme_icon.png?v=20261212" alt="U &amp; Me のアイコン" width="132" height="132" loading="lazy"></div>
             <div>
             <div class="badges"><span class="badge live">開発中</span><span class="badge">Meta Quest</span><span class="badge">VR / MR</span></div>
             <h3 id="g4">U &amp; Me</h3>
             <div class="en">ユーアンドミー</div>
             <p class="catch">あなたの部屋に、<span style="display:inline-block">話せるパートナーがいる。</span></p>
-            <p class="desc">Meta Questで、AIパートナーの「ユーちゃん」と同じ空間で過ごせるアプリ。声で話しかけると、表情や声色に気持ちを込めて答えてくれます。話したことを覚えていて、関わるほど少しずつ打ち解けていきます。部屋の中（MR）でも、海辺の景色（VR）でも一緒に過ごせます。</p>
+            <p class="desc">Meta Quest で、AI パートナーの「ユーちゃん」と同じ空間で過ごせるアプリ。声で話しかけると、表情や声色に気持ちを込めて答えてくれます。話したことを覚えていて、関わるほど少しずつ打ち解けていきます。部屋の中（MR）でも、海辺の景色（VR）でも一緒に過ごせます。</p>
               <p class="credit">© Unity Technologies Japan/UCL</p>
             </div>
           </div>
@@ -321,8 +324,8 @@ main>section{position:relative;z-index:1}
     <div class="wrap">
       <div class="sec-head"><h2>開発者について</h2><span>ABOUT</span></div>
       <div class="about">
-        <p>HoGames は、iPhone 向けのゲームを個人で開発しています。</p>
-        <p>雨の夜の町、ランタンの灯り、のんびりした水辺。ドット絵で、ちいさな物語と手ざわりのある遊びをつくっています。</p>
+        <p>HoGames は、iPhone と Meta Quest 向けのゲームを個人で開発しています。</p>
+        <p>いそがしい毎日の中に、ほっと息をつけるひとときを。水底に映る町をめぐったり、ネコとのんびり釣りをしたり、そばにいるパートナーと言葉を交わしたり。遊び終えたあとも、ふとした瞬間に思い出してもらえるゲームをつくっています。</p>
         <p>新作の情報や開発のようすは X で発信しています。</p>
         <a class="x-link" href="https://x.com/hoge_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4zm-1.2 17.9h1.9L7.1 4.2H5.1L17 20.2z"/></svg>@hoge_games をフォロー</a>
       </div>
