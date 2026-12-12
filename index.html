@@ -47,12 +47,20 @@ img{max-width:100%;display:block}
 .hero-cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;z-index:0}
 .hero-water{position:absolute;left:0;right:0;top:50%;height:0;z-index:2;box-shadow:0 0 16px 1px rgba(143,132,255,.45)}
 .hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,10,26,.55) 0%,rgba(11,10,26,0) 28%,rgba(11,10,26,0) 60%,var(--deep) 100%)}
-.hero-copy{position:absolute;z-index:3;left:0;right:0;top:50%;transform:translateY(-100%);padding-bottom:clamp(26px,5vh,54px);text-align:center}
+.hero-copy{position:absolute;z-index:3;left:0;right:0;top:50%;transform:translateY(-100%);padding-bottom:clamp(40px,7vh,96px);text-align:center}
 .hero-copy .label{display:inline-block;font-size:13px;letter-spacing:.2em;color:var(--teal);border:1px solid rgba(111,214,207,.45);padding:2px 12px;margin-bottom:16px;background:rgba(8,10,24,.5)}
 .hero-copy h1{margin:0;font-weight:400;font-size:clamp(40px,9vw,88px);letter-spacing:.06em;line-height:1.1;text-shadow:0 0 24px rgba(143,132,255,.55),0 4px 0 #120f2b}
 .hero-copy p{margin:14px auto 0;display:inline-block;padding:2px 12px;background:rgba(11,10,26,.55);max-width:30em;font-size:clamp(14px,2.2vw,18px);color:#d9d6ef;text-shadow:0 2px 8px #000}
-.hero-copy .tagline{font-size:clamp(17px,2.6vw,22px);letter-spacing:.12em;color:#eceaf8}
-.hero-copy .sub{display:table;margin:8px auto 0;font-size:clamp(12px,1.6vw,14px);letter-spacing:.06em;color:#a9a6c8}
+/* キャッチフレーズ：画面の左に縦書きで置く（右を歩く澪と釣り合わせる） */
+.tagline-v{position:absolute;z-index:3;left:clamp(18px,7vw,120px);bottom:calc(50% + clamp(26px,5vh,54px));isolation:isolate;writing-mode:vertical-rl;white-space:nowrap;translate:0 calc(var(--dive) * -40px);opacity:calc(1 - var(--dive) * 1.3)}
+/* 黒い四角の代わりに、文字のまわりだけをふんわり暗くする */
+.tagline-v::after{content:"";position:absolute;z-index:-1;inset:-34px -46px;background:radial-gradient(closest-side,rgba(8,8,22,.62),rgba(8,8,22,.3) 55%,transparent);pointer-events:none}
+.tagline-v p{margin:0;text-shadow:0 0 2px #0b0a1a,0 0 6px rgba(11,10,26,.95),0 0 14px rgba(11,10,26,.8),0 0 22px rgba(11,10,26,.55)}
+.tagline-v span{display:block}
+.tagline-v .t1{font-size:clamp(14px,min(1.6vw,2.4vh),21px);letter-spacing:.28em;line-height:1.9;color:#eceaf8}
+.tagline-v .t1 span+span{padding-top:1.8em}
+.tagline-v .t2{margin-block-start:1.4em;padding-top:3.2em;font-size:clamp(11px,min(1.05vw,1.6vh),14px);letter-spacing:.2em;line-height:1.9;color:#bfc4ff}
+.tagline-v .t2 span+span{padding-top:1.6em}
 /* 水に映るタイトル */
 .hero-reflect{position:absolute;z-index:3;left:0;right:0;top:calc(50% + 10px);text-align:center;pointer-events:none;
   font-size:clamp(40px,9vw,88px);letter-spacing:.06em;line-height:1.1;color:rgba(111,214,207,.32);transform:scaleY(-1);filter:blur(1px);
@@ -68,7 +76,8 @@ img{max-width:100%;display:block}
 /* ロゴ画像（PixelLabで作成したドット絵。整数倍で拡大してくっきり見せる） */
 .logo img,.hero-reflect img{display:block;margin:0 auto;width:min(424px,80vw);height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
 .hero-reflect img{opacity:.45;filter:hue-rotate(-60deg) saturate(1.4)}
-@media (max-width:640px){.logo img,.hero-reflect img{width:64vw}.hero-copy p{max-width:66vw;font-size:13px}.hero-copy .tagline{font-size:16px}.hero-copy .sub{font-size:12px}}
+@media (max-width:640px){.logo img,.hero-reflect img{width:64vw}.hero-copy p{max-width:66vw;font-size:13px}.hero-copy .sub{font-size:13px}.tagline-v{left:8px}.tagline-v .t1{font-size:13px;letter-spacing:.18em;line-height:1.5}.tagline-v .t2{font-size:10px;letter-spacing:.14em;line-height:1.5;margin-block-start:.8em;padding-top:3.4em}.tagline-v::after{inset:-20px -24px}.logo img,.hero-reflect img{width:60vw;translate:18px 0}}
+@media (max-width:360px){.logo img,.hero-reflect img{width:54vw}}
 @keyframes lamp{50%{box-shadow:0 0 4px var(--violet);opacity:.75}}
 /* X */
 .x-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
@@ -220,8 +229,10 @@ main>section{position:relative;z-index:1}
   <div class="hero-copy">
     <span class="label">INDIE GAMES</span>
     <h1 class="logo"><img src="img/hogames_logo.png?v=20261212" alt="HoGames" width="106" height="29"></h1>
-    <p class="tagline">日々に灯る、<span style="display:inline-block">ひととき。</span></p>
-    <p class="sub">ふとした瞬間に、<span style="display:inline-block">思い出すゲームを。</span></p>
+  </div>
+  <div class="tagline-v">
+    <p class="t1"><span>日々に灯る、</span><span>ひととき。</span></p>
+    <p class="t2"><span>ふとした瞬間に、</span><span>思い出すゲームを。</span></p>
   </div>
   <div class="hero-water" aria-hidden="true"></div>
   <div class="hero-reflect" aria-hidden="true"><img src="img/hogames_logo.png?v=20261212" alt="" width="106" height="29"></div>
