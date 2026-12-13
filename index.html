@@ -21,7 +21,7 @@
   --ink:#1f2a44; --muted:#4f5d78; --faint:#8592aa;
   --night:#1f2a44; --deep:#e9f5fc; --line:#4fa6e4;
   --violet:#6c7ee0; --teal:#1f8fa3; --lamp:#e08a1a;
-  --card:rgba(255,255,255,.94); --card-edge:rgba(31,42,68,.10);
+  --card:#fff; --card-edge:rgba(31,42,68,.10);
   --px:4px;
 }
 *{box-sizing:border-box}
@@ -49,7 +49,7 @@ img{max-width:100%;display:block}
 .hero-water{position:absolute;left:0;right:0;top:50%;height:0;z-index:2;box-shadow:0 0 14px 1px rgba(255,255,255,.75)}
 .hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 62%,var(--deep) 100%)}
 .hero-copy{position:absolute;z-index:3;left:0;right:0;top:50%;transform:translateY(-100%);padding-bottom:clamp(40px,7vh,96px);text-align:center}
-.hero-copy .label{display:inline-block;font-size:13px;letter-spacing:.2em;color:#16607a;border:1px solid rgba(22,96,122,.4);padding:2px 12px;margin-bottom:16px;background:rgba(255,255,255,.7)}
+.hero-copy .label{display:inline-block;font-size:13px;letter-spacing:.2em;color:#16607a;padding:3px 12px;margin-bottom:16px;background:rgba(255,255,255,.78);clip-path:polygon(0 4px,2px 4px,2px 2px,4px 2px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0 calc(100% - 4px))}
 .hero-copy h1{margin:0;font-weight:400;font-size:clamp(40px,9vw,88px);letter-spacing:.06em;line-height:1.1;text-shadow:0 0 24px rgba(143,132,255,.55),0 4px 0 #120f2b}
 .hero-copy p{margin:14px auto 0;display:inline-block;padding:2px 12px;background:rgba(11,10,26,.55);max-width:30em;font-size:clamp(14px,2.2vw,18px);color:#d9d6ef;text-shadow:0 2px 8px #000}
 /* キャッチフレーズ：画面の左に縦書きで置く（右を歩く澪と釣り合わせる） */
@@ -84,15 +84,15 @@ img{max-width:100%;display:block}
 /* X */
 .x-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .x-link svg{width:15px;height:15px;fill:currentColor;flex:none}
-.nav .x-link{color:var(--ink);border:1px solid rgba(31,42,68,.3);padding:2px 12px;background:rgba(255,255,255,.7);text-shadow:none}
+.nav .x-link{color:var(--ink);padding:3px 12px;background:rgba(255,255,255,.78);text-shadow:none;clip-path:polygon(0 4px,2px 4px,2px 2px,4px 2px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0 calc(100% - 4px))}
 .nav .x-link:hover{background:#fff}
 .top-x{display:none}
-.about .x-link{justify-self:start;margin-top:12px;padding:10px 18px;border:1px solid rgba(31,42,68,.25);font-size:15px;background:#fff}
+.about .x-link{justify-self:start;margin-top:12px;padding:10px 18px 12px;font-size:15px;background:#fff;clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px));box-shadow:inset 0 -3px 0 #d3e4ef}
 .about .x-link:hover{border-color:var(--line);background:#f0f8fd}
-@media (max-width:640px){.top-x{display:inline-flex;color:var(--ink);border:1px solid rgba(31,42,68,.3);padding:2px 12px;font-size:14px;background:rgba(255,255,255,.7)}}
+@media (max-width:640px){.top-x{display:inline-flex;color:var(--ink);padding:3px 12px;font-size:14px;background:rgba(255,255,255,.78);clip-path:polygon(0 4px,2px 4px,2px 2px,4px 2px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0 calc(100% - 4px))}}
 
 /* ---------- 水の中（本文） ---------- */
-main{position:relative;background:linear-gradient(180deg,var(--deep) 0%,#d7eef9 28%,#c3e4f4 62%,#acd8ee 100%)}
+main{position:relative;padding-bottom:199px;background:linear-gradient(180deg,var(--deep) 0%,#d7eef9 28%,#c3e4f4 62%,#acd8ee 100%)}
 /* 水面から差し込む光の筋（上ほど明るく、深くなると消える） */
 main::after{content:"";position:absolute;left:0;right:0;top:0;height:min(1100px,100%);pointer-events:none;background:repeating-linear-gradient(104deg,rgba(255,255,255,0) 0 70px,rgba(255,255,255,.28) 70px 96px,rgba(255,255,255,0) 96px 230px) 0 0/600px 100%;-webkit-mask:linear-gradient(#000 0%,rgba(0,0,0,.5) 40%,transparent 100%);mask:linear-gradient(#000 0%,rgba(0,0,0,.5) 40%,transparent 100%);animation:rays 18s ease-in-out infinite alternate}
 @keyframes rays{to{background-position:90px 0}}
@@ -105,18 +105,19 @@ section{position:relative;padding:clamp(56px,9vw,110px) 0}
 .sec-head::after{content:"";flex:1;height:4px;align-self:center;background:url("img/water_line.png?v=20261213") 0 0/64px 4px repeat-x;image-rendering:pixelated;opacity:.45}
 
 /* ゲームのカード */
-.games{display:grid;gap:clamp(22px,3vw,34px)}
+.games{display:grid;gap:clamp(22px,3vw,34px);filter:drop-shadow(0 12px 22px rgba(31,42,68,.13))}
 .game{position:relative;display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,34px);align-items:start;
   padding:clamp(20px,3.2vw,34px);background:var(--card);border:1px solid var(--card-edge);
-  box-shadow:0 0 0 var(--px) rgba(31,42,68,.05),0 14px 34px rgba(31,42,68,.10);backdrop-filter:blur(2px)}
-.game::before{content:"";position:absolute;inset:-1px;pointer-events:none;
-  background:linear-gradient(var(--accent),var(--accent)) 0 0/14px 2px no-repeat,linear-gradient(var(--accent),var(--accent)) 0 0/2px 14px no-repeat,
-  linear-gradient(var(--accent),var(--accent)) 100% 100%/14px 2px no-repeat,linear-gradient(var(--accent),var(--accent)) 100% 100%/2px 14px no-repeat}
+  clip-path:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
+.game::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(var(--accent),var(--accent)) 8px 0/14px 4px no-repeat,linear-gradient(var(--accent),var(--accent)) 4px 4px/4px 4px no-repeat,
+  linear-gradient(var(--accent),var(--accent)) 0 8px/4px 14px no-repeat,linear-gradient(var(--accent),var(--accent)) right 8px bottom 0/14px 4px no-repeat,
+  linear-gradient(var(--accent),var(--accent)) right 4px bottom 4px/4px 4px no-repeat,linear-gradient(var(--accent),var(--accent)) right 0 bottom 8px/4px 14px no-repeat}
 .game .icon{width:clamp(88px,14vw,132px);aspect-ratio:1;border-radius:22%;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 8px 20px rgba(31,42,68,.18),0 0 26px var(--glow)}
 .game .icon{background:linear-gradient(135deg,#dfeefa,#c4ddf0)}
 .game .icon img{width:100%;height:100%;object-fit:cover;color:transparent;font-size:0}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.badge{font-size:12px;letter-spacing:.08em;padding:1px 10px;border:1px solid rgba(31,42,68,.18);color:var(--muted);background:#fff}
+.badge{font-size:12px;letter-spacing:.08em;padding:2px 10px;color:var(--muted);background:#eef3f8;clip-path:polygon(0 4px,2px 4px,2px 2px,4px 2px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0 calc(100% - 4px))}
 .badge.live{color:#fff;background:var(--accent-ink);border-color:var(--accent-ink)}
 .game h3{margin:0;font-weight:400;font-size:clamp(24px,3.6vw,34px);letter-spacing:.06em;line-height:1.3}
 .game .en{color:var(--faint);font-size:13px;letter-spacing:.12em}
@@ -125,11 +126,11 @@ section{position:relative;padding:clamp(56px,9vw,110px) 0}
 .points{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:4px;font-size:14px;color:var(--muted)}
 .points li::before{content:"";display:inline-block;width:6px;height:6px;background:var(--accent);margin-right:10px;vertical-align:middle}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.btn-store{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:var(--accent-ink);color:#fff;padding:10px 18px;font-size:15px;
-  box-shadow:0 3px 0 color-mix(in srgb,var(--accent-ink) 70%,#000),0 8px 18px color-mix(in srgb,var(--accent-ink) 25%,transparent);transition:filter .2s,transform .12s,box-shadow .12s}
+.btn-store{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:var(--accent-ink);color:#fff;padding:10px 18px 12px;font-size:15px;
+  clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px));box-shadow:inset 0 -4px 0 color-mix(in srgb,var(--accent-ink) 68%,#000);transition:filter .2s,transform .12s,box-shadow .12s}
 .btn-store svg{width:18px;height:18px;flex:none}
-.btn-store:hover{filter:brightness(1.1);transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent-ink) 70%,#000),0 4px 12px color-mix(in srgb,var(--accent-ink) 25%,transparent)}
-.btn-link{display:inline-flex;align-items:center;text-decoration:none;padding:10px 16px;font-size:14px;color:var(--ink);border:1px solid rgba(31,42,68,.25);background:#fff}
+.btn-store:hover{filter:brightness(1.1);transform:translateY(2px);box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--accent-ink) 68%,#000)}
+.btn-link{display:inline-flex;align-items:center;text-decoration:none;padding:10px 16px;font-size:14px;color:var(--ink);background:#eef6fb;clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px));box-shadow:inset 0 -3px 0 #d3e4ef}
 .btn-link:hover{border-color:var(--line);background:#f0f8fd}
 :focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
 
@@ -144,7 +145,9 @@ section{position:relative;padding:clamp(56px,9vw,110px) 0}
 .fishdex{--accent:#5cc6dc;--accent-ink:#13819a;--glow:rgba(92,198,220,.3)}
 .uandme{--accent:#4cc3cf;--accent-ink:#17909e;--glow:rgba(76,195,207,.3)}
 .uandme .catch{color:#de6244}
-.uandme.feature .key{background-image:url("img/uandme_key.jpg?v=20261212");background-position:center 40%}
+.uandme.feature .key{background-image:url("img/uandme_key.jpg?v=20261213");background-position:center 40%}
+/* U & Me：下から30%だけをぼかし、一番下は真っ白にする */
+.uandme.feature .key::after{background:linear-gradient(180deg,transparent 70%,rgba(255,255,255,.85) 92%,#fff 100%)}
 .game .credit{margin:14px 0 0;font-size:11px;color:var(--faint);letter-spacing:.04em}
 
 /* 開発者について */
@@ -152,13 +155,13 @@ section{position:relative;padding:clamp(56px,9vw,110px) 0}
 .about p{margin:0}
 
 /* フッター */
-footer{position:relative;padding:44px 0 56px;border-top:4px solid transparent;border-image:url("img/water_line.png?v=20261213") 0 0 4 0 repeat;color:#2c3a57;font-size:13px;background:#a2d2ea}
+footer{position:relative;padding:28px 0 56px;color:#3b3222;font-size:13px;background:#fee2b3}
 .foot{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.foot h4{margin:0 0 6px;font-weight:400;color:var(--ink);font-size:14px}
+.foot h4{margin:0 0 6px;font-weight:400;color:#2a2418;font-size:14px}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .foot a{text-decoration:none}
-.foot a:hover{color:var(--ink);text-decoration:underline}
-.copy{margin-top:30px;color:#3d4f6e}
+.foot a:hover{color:#2a2418;text-decoration:underline}
+.copy{margin-top:30px;color:#6b5a3e}
 
 /* ---------- スマホ ---------- */
 @media (max-width:640px){
@@ -193,7 +196,7 @@ main>section{position:relative;z-index:1}
 /* ---------- 動き2：カードにふれたときの反応 ---------- */
 .feature .key{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .game:hover .key{transform:scale(1.045)}
-.game:hover{border-color:color-mix(in srgb,var(--accent) 60%,transparent);box-shadow:0 0 0 var(--px) rgba(31,42,68,.05),0 18px 40px rgba(31,42,68,.14),0 0 34px var(--glow)}
+.game:hover{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
 .game:hover .icon{transform:translateY(-3px)}
 .game .icon{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 /* ふちを走る光（パソコンはマウスを乗せたとき、スマホは画面に入ったとき） */
@@ -209,13 +212,11 @@ main>section{position:relative;z-index:1}
 }
 /* ---------- App Store への誘導 ---------- */
 .hero-cta{position:absolute;z-index:4;left:50%;top:calc(50% + 10px + var(--lw) * .274 + clamp(14px,3vh,28px));transform:translateX(-50%);display:inline-flex;align-items:center;gap:12px;
-  text-decoration:none;color:#fff;padding:11px 20px 11px 16px;white-space:nowrap;background:#ef6a4c;
-  box-shadow:0 4px 0 #b9452c,0 12px 28px rgba(239,106,76,.35);opacity:calc(1 - var(--dive) * 2);transition:background .2s,transform .12s,box-shadow .12s}
-.hero-cta::before,.hero-cta::after{content:"";position:absolute;width:8px;height:8px;border:2px solid #fff;pointer-events:none}
-.hero-cta::before{left:-5px;top:-5px;border-right:0;border-bottom:0}
-.hero-cta::after{right:-5px;bottom:-9px;border-left:0;border-top:0}
-.hero-cta:hover{background:#f47a5d;transform:translate(-50%,2px);box-shadow:0 2px 0 #b9452c,0 8px 20px rgba(239,106,76,.35)}
+  text-decoration:none;color:#fff;padding:11px 20px 14px 16px;white-space:nowrap;background:#ef6a4c;clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px));
+  box-shadow:inset 0 -4px 0 #b9452c;opacity:calc(1 - var(--dive) * 2);transition:background .2s,transform .12s,box-shadow .12s}
+.hero-cta:hover{background:#f47a5d;transform:translate(-50%,2px);box-shadow:inset 0 -2px 0 #b9452c}
 .hero-cta small{color:#ffe7c9;opacity:1}
+.hero-glow{position:absolute;z-index:3;left:50%;top:calc(50% + 10px + var(--lw) * .274 + clamp(14px,3vh,28px) + 46px);width:300px;height:18px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(239,106,76,.35),transparent);pointer-events:none;opacity:calc(1 - var(--dive) * 2)}
 .hero-cta i{font-style:normal;color:#fff;margin-left:4px;transition:transform .3s}
 .hero-cta:hover i{transform:translateX(4px)}
 @media (max-height:720px) and (min-width:641px){.dive{display:none}}
@@ -234,7 +235,16 @@ main>section{position:relative;z-index:1}
   .qr img{width:64px;height:64px;image-rendering:pixelated;opacity:.9}
 }
 @media (max-width:640px){.hero-cta{padding:10px 16px 10px 14px;gap:10px}.hero-cta svg{width:18px;height:18px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+/* ---------- 海底（PixelLab）：フッターの上に砂地と海草 ---------- */
+footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:219px;background:url("img/seabed.png?v=20261213") 0 100%/1440px 219px repeat-x;image-rendering:pixelated;pointer-events:none}
+/* ---------- 泳ぐ魚（PixelLab） ---------- */
+.fish{position:absolute;width:var(--w);height:var(--w);background:url("img/fish.png?v=20261213") calc(var(--i) * var(--w) * -1) 0/calc(var(--w) * 6) var(--w) no-repeat;
+  image-rendering:pixelated;opacity:var(--o);pointer-events:none;animation:swim var(--d) linear var(--dl) infinite}
+.fish.rev{animation-name:swim-rev}
+.fish i{display:block;width:100%;height:100%}
+@keyframes swim{0%{transform:translate(-20vw,0)}25%{transform:translate(18vw,-10px)}50%{transform:translate(55vw,6px)}75%{transform:translate(90vw,-8px)}100%{transform:translate(125vw,0)}}
+@keyframes swim-rev{0%{transform:translate(125vw,0) scaleX(-1)}25%{transform:translate(90vw,8px) scaleX(-1)}50%{transform:translate(55vw,-6px) scaleX(-1)}75%{transform:translate(18vw,10px) scaleX(-1)}100%{transform:translate(-20vw,0) scaleX(-1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.fish{display:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -268,6 +278,7 @@ main>section{position:relative;z-index:1}
   </div>
   <div class="hero-water" aria-hidden="true"></div>
   <div class="hero-reflect" aria-hidden="true"><img src="img/hogames_logo.png?v=20261212" alt="" width="106" height="29"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
   <a class="hero-cta" href="https://apps.apple.com/jp/app/%E6%B0%B4%E5%BA%95%E3%81%AE%E5%B0%91%E5%A5%B3/id6842220963" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span><small>新作・基本無料</small>水底の少女を無料で遊ぶ</span><i aria-hidden="true">→</i></a>
   <a class="dive" href="#games">ほかのゲームも見る<b></b></a>
 </div>
@@ -352,7 +363,7 @@ main>section{position:relative;z-index:1}
 
         <!-- U & Me -->
         <article class="game feature uandme" aria-labelledby="g4">
-          <div class="key" role="img" aria-label="U &amp; Me の画面（夜空の下のユーちゃん）"></div>
+          <div class="key" role="img" aria-label="U &amp; Me の画面（海辺の青空の下のユーちゃん）"></div>
           <div class="body">
             <div class="icon"><img src="img/uandme_icon.png?v=20261212" alt="U &amp; Me のアイコン" width="132" height="132" loading="lazy"></div>
             <div>
@@ -473,6 +484,11 @@ for(let i=0;i<n;i++){const b=document.createElement('i');b.className='bubble';co
  b.style.cssText=`left:${(Math.random()*96+2).toFixed(1)}%;top:${(Math.random()*92+6).toFixed(1)}%;--s:${s}px;--d:${(8+Math.random()*8).toFixed(1)}s;--dl:${(-Math.random()*16).toFixed(1)}s;--sw:${(Math.random()*24-12).toFixed(0)}px`;
  wrap.appendChild(b);}
 main.prepend(wrap);
+// 泳ぐ魚：ヒーローと同じドットの大きさ（3倍）を基本に、遠くの魚は小さく薄く
+const fishN=innerWidth<640?4:7;
+for(let i=0;i<fishN;i++){const f=document.createElement('i');f.className='fish'+(i%2?' rev':'');const far=i%3===2;
+ f.style.cssText=`left:0;top:${(8+Math.random()*80).toFixed(1)}%;--i:${i%6};--w:${far?64:96}px;--o:${far?.45:.85};--d:${(far?60:42)+Math.random()*20|0}s;--dl:${(-Math.random()*60).toFixed(1)}s`;
+ wrap.appendChild(f);}
 // カードと見出しが画面に入ったら浮かび上がらせ、カードはふちに光を走らせる
 if(!('IntersectionObserver' in window)){items.forEach(e=>e.classList.add('in'));return;}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
