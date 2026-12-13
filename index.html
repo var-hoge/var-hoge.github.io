@@ -6,6 +6,7 @@
 <title>HoGames</title>
 <meta name="description" content="日々に灯る、ひととき。HoGames は、ふとした瞬間に思い出すゲームを個人で開発しています。iPhone 向けに『水底の少女』『影の街』『ゆるっと釣り図鑑』を配信中、Meta Quest 向けに『U &amp; Me』を開発中です。">
 <meta name="theme-color" content="#8fcdf3">
+<meta name="apple-itunes-app" content="app-id=6842220963">
 <meta property="og:type" content="website">
 <meta property="og:title" content="HoGames — 日々に灯る、ひととき。">
 <meta property="og:description" content="ふとした瞬間に、思い出すゲームを。iPhone 向けに『水底の少女』『影の街』『ゆるっと釣り図鑑』を配信中、Meta Quest 向けに『U &amp; Me』を開発中です。">
@@ -15,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="img/hogames_favicon_64.png">
 <link rel="apple-touch-icon" href="img/hogames_touch_icon.png">
 <style>
-@font-face{font-family:"DotGothic16";src:url("fonts/DotGothic16-sub.woff2?v=20261212b") format("woff2");font-display:swap}
+@font-face{font-family:"DotGothic16";src:url("fonts/DotGothic16-sub.woff2?v=20261213") format("woff2");font-display:swap}
 :root{
   --ink:#1f2a44; --muted:#4f5d78; --faint:#8592aa;
   --night:#1f2a44; --deep:#e9f5fc; --line:#4fa6e4;
@@ -120,10 +121,10 @@ section{position:relative;padding:clamp(56px,9vw,110px) 0}
 .points{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:4px;font-size:14px;color:var(--muted)}
 .points li::before{content:"";display:inline-block;width:6px;height:6px;background:var(--accent);margin-right:10px;vertical-align:middle}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.btn-store{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:#1f2a44;color:#fff;padding:10px 18px;font-size:15px;
-  box-shadow:0 4px 0 #0d1426;transition:transform .12s,box-shadow .12s}
+.btn-store{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:#fff;color:var(--accent-ink);padding:9px 18px;font-size:15px;
+  border:2px solid var(--accent-ink);box-shadow:0 3px 0 color-mix(in srgb,var(--accent-ink) 28%,transparent);transition:background .2s,color .2s,transform .12s,box-shadow .12s}
 .btn-store svg{width:18px;height:18px;flex:none}
-.btn-store:hover{transform:translateY(2px);box-shadow:0 2px 0 #0d1426}
+.btn-store:hover{background:var(--accent-ink);color:#fff;transform:translateY(1px);box-shadow:0 2px 0 color-mix(in srgb,var(--accent-ink) 28%,transparent)}
 .btn-link{display:inline-flex;align-items:center;text-decoration:none;padding:10px 16px;font-size:14px;color:var(--ink);border:1px solid rgba(31,42,68,.25);background:#fff}
 .btn-link:hover{border-color:var(--line);background:#f0f8fd}
 :focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
@@ -202,6 +203,33 @@ main>section{position:relative;z-index:1}
   .js .game,.js .sec-head{opacity:1;transform:none;filter:none;transition:none}
   .bubbles{display:none}.hero-copy,.hero-reflect{translate:none}
 }
+/* ---------- App Store への誘導 ---------- */
+.hero-cta{position:absolute;z-index:4;left:50%;top:calc(50% + clamp(20px,4vh,40px));transform:translateX(-50%);display:inline-flex;align-items:center;gap:12px;
+  text-decoration:none;color:var(--ink);padding:11px 20px 11px 16px;white-space:nowrap;
+  background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 10px 30px rgba(31,42,68,.14);opacity:calc(1 - var(--dive) * 2);transition:background .3s,transform .3s}
+.hero-cta::before,.hero-cta::after{content:"";position:absolute;width:8px;height:8px;border:2px solid var(--line);pointer-events:none}
+.hero-cta::before{left:-4px;top:-4px;border-right:0;border-bottom:0}
+.hero-cta::after{right:-4px;bottom:-4px;border-left:0;border-top:0}
+.hero-cta:hover{background:rgba(255,255,255,.88);transform:translate(-50%,-2px)}
+.hero-cta small{color:#2f7fb8;opacity:1}
+.hero-cta i{font-style:normal;color:var(--line);margin-left:4px;transition:transform .3s}
+.hero-cta:hover i{transform:translateX(4px)}
+.hero-cta svg{width:22px;height:22px;flex:none}
+.hero-cta span,.btn-store span{display:flex;flex-direction:column;line-height:1.25;text-align:left}
+.hero-cta span{font-size:clamp(15px,1.6vw,18px);letter-spacing:.04em}
+.hero-cta small,.btn-store small{font-size:11px;letter-spacing:.08em;opacity:.75}
+.tease{margin:18px 0 0;font-size:14px;color:var(--accent-ink);letter-spacing:.03em}
+.tease{padding-left:12px;border-left:3px solid var(--accent)}
+.tease+.actions{margin-top:12px}
+.actions{align-items:center}
+.qr{display:none}
+.btn-x{gap:8px}.btn-x svg{width:14px;height:14px}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){
+  .qr{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:11px;line-height:1.5;color:var(--faint)}
+  .qr img{width:64px;height:64px;image-rendering:pixelated;opacity:.9}
+}
+@media (max-width:640px){.hero-cta{padding:10px 16px 10px 14px;gap:10px}.hero-cta svg{width:18px;height:18px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -236,7 +264,8 @@ main>section{position:relative;z-index:1}
   </div>
   <div class="hero-water" aria-hidden="true"></div>
   <div class="hero-reflect" aria-hidden="true"><img src="img/hogames_logo.png?v=20261212" alt="" width="106" height="29"></div>
-  <a class="dive" href="#games">ゲームを見る<b></b></a>
+  <a class="hero-cta" href="https://apps.apple.com/jp/app/%E6%B0%B4%E5%BA%95%E3%81%AE%E5%B0%91%E5%A5%B3/id6842220963" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span><small>新作・基本無料</small>水底の少女を無料で遊ぶ</span><i aria-hidden="true">→</i></a>
+  <a class="dive" href="#games">ほかのゲームも見る<b></b></a>
 </div>
 
 <main>
@@ -245,21 +274,6 @@ main>section{position:relative;z-index:1}
       <div class="sec-head"><h2>ゲーム</h2><span>GAMES</span></div>
       <div class="games">
 
-        <!-- U & Me -->
-        <article class="game feature uandme" aria-labelledby="g4">
-          <div class="key" role="img" aria-label="U &amp; Me の画面（夜空の下のユーちゃん）"></div>
-          <div class="body">
-            <div class="icon"><img src="img/uandme_icon.png?v=20261212" alt="U &amp; Me のアイコン" width="132" height="132" loading="lazy"></div>
-            <div>
-            <div class="badges"><span class="badge live">開発中</span><span class="badge">Meta Quest</span><span class="badge">VR / MR</span></div>
-            <h3 id="g4">U &amp; Me</h3>
-            <div class="en">ユーアンドミー</div>
-            <p class="catch">あなたの部屋に、<span style="display:inline-block">話せるパートナーがいる。</span></p>
-            <p class="desc">Meta Quest で、AI パートナーの「ユーちゃん」と同じ空間で過ごせるアプリ。声で話しかけると、表情や声色に気持ちを込めて答えてくれます。話したことを覚えていて、関わるほど少しずつ打ち解けていきます。部屋の中（MR）でも、海辺の景色（VR）でも一緒に過ごせます。</p>
-              <p class="credit">© Unity Technologies Japan/UCL</p>
-            </div>
-          </div>
-        </article>
 
         <!-- 水底の少女 -->
         <article class="game feature minasoko" aria-labelledby="g1">
@@ -277,12 +291,14 @@ main>section{position:relative;z-index:1}
                 <li>雨の町をめぐる、全15夜</li>
                 <li>隠された「雫の記憶」と、ふたつの結末</li>
               </ul>
+              <p class="tease">15の夜の先に、<span style="display:inline-block">ふたつの結末が待っています。</span></p>
               <div class="actions">
-                <a class="btn-store" href="https://apps.apple.com/jp/app/%E6%B0%B4%E5%BA%95%E3%81%AE%E5%B0%91%E5%A5%B3/id6842220963" target="_blank" rel="noopener">
+                <a class="btn-store" href="https://apps.apple.com/jp/app/%E6%B0%B4%E5%BA%95%E3%81%AE%E5%B0%91%E5%A5%B3/id6842220963" aria-label="水底の少女を App Store で無料で遊んでみる" target="_blank" rel="noopener">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
-                  App Store でダウンロード
+                  <span><small>App Store で</small>無料で遊んでみる</span>
                 </a>
                 <a class="btn-link" href="https://var-hoge.github.io/minasoko/" target="_blank" rel="noopener">公式ページ</a>
+                <div class="qr" aria-hidden="true"><img src="img/qr_minasoko.png" alt="" width="96" height="96" loading="lazy"><span>iPhone のカメラで<br>読み取ると開きます</span></div>
               </div>
             </div>
           </div>
@@ -297,12 +313,14 @@ main>section{position:relative;z-index:1}
             <div class="en">The Town of Shadows</div>
             <p class="catch">光で影をのばし、影を橋にする。</p>
             <p class="desc">ランタンの光で影をのばし、少女を扉まで導くドット絵パズル。影は橋になり、光は霧を晴らします。時計が止まった街の、10の夜をこえていきます。</p>
+            <p class="tease">時計が止まった街で、<span style="display:inline-block">10の夜が待っています。</span></p>
             <div class="actions">
-              <a class="btn-store" href="https://apps.apple.com/jp/app/%E5%BD%B1%E3%81%AE%E8%A1%97/id6838173419" target="_blank" rel="noopener">
+              <a class="btn-store" href="https://apps.apple.com/jp/app/%E5%BD%B1%E3%81%AE%E8%A1%97/id6838173419" aria-label="影の街を App Store で無料で遊んでみる" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
-                App Store でダウンロード
+                <span><small>App Store で</small>無料で遊んでみる</span>
               </a>
               <a class="btn-link" href="https://var-hoge.github.io/townofshadows/" target="_blank" rel="noopener">公式ページ</a>
+              <div class="qr" aria-hidden="true"><img src="img/qr_shadows.png" alt="" width="96" height="96" loading="lazy"><span>iPhone のカメラで<br>読み取ると開きます</span></div>
             </div>
           </div>
         </article>
@@ -316,12 +334,33 @@ main>section{position:relative;z-index:1}
             <div class="en">Yuru Fishing Dex</div>
             <p class="catch">ネコといっしょに、のんびり釣り。</p>
             <p class="desc">ネコといっしょに、のんびり釣りを楽しむゲーム。タップで釣って、全12種類の魚の図鑑をうめていきます。</p>
+            <p class="tease">全12種類。<span style="display:inline-block">あなたの図鑑は、</span><span style="display:inline-block">いくつうまるかな。</span></p>
             <div class="actions">
-              <a class="btn-store" href="https://apps.apple.com/jp/app/%E3%82%86%E3%82%8B%E3%81%A3%E3%81%A8%E9%87%A3%E3%82%8A%E5%9B%B3%E9%91%91/id6838014805" target="_blank" rel="noopener">
+              <a class="btn-store" href="https://apps.apple.com/jp/app/%E3%82%86%E3%82%8B%E3%81%A3%E3%81%A8%E9%87%A3%E3%82%8A%E5%9B%B3%E9%91%91/id6838014805" aria-label="ゆるっと釣り図鑑を App Store で無料で遊んでみる" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
-                App Store でダウンロード
+                <span><small>App Store で</small>無料で遊んでみる</span>
               </a>
               <a class="btn-link" href="https://var-hoge.github.io/yurufishdex/" target="_blank" rel="noopener">公式ページ</a>
+              <div class="qr" aria-hidden="true"><img src="img/qr_fishdex.png" alt="" width="96" height="96" loading="lazy"><span>iPhone のカメラで<br>読み取ると開きます</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- U & Me -->
+        <article class="game feature uandme" aria-labelledby="g4">
+          <div class="key" role="img" aria-label="U &amp; Me の画面（夜空の下のユーちゃん）"></div>
+          <div class="body">
+            <div class="icon"><img src="img/uandme_icon.png?v=20261212" alt="U &amp; Me のアイコン" width="132" height="132" loading="lazy"></div>
+            <div>
+            <div class="badges"><span class="badge live">開発中</span><span class="badge">Meta Quest</span><span class="badge">VR / MR</span></div>
+            <h3 id="g4">U &amp; Me</h3>
+            <div class="en">ユーアンドミー</div>
+            <p class="catch">あなたの部屋に、<span style="display:inline-block">話せるパートナーがいる。</span></p>
+            <p class="desc">Meta Quest で、AI パートナーの「ユーちゃん」と同じ空間で過ごせるアプリ。声で話しかけると、表情や声色に気持ちを込めて答えてくれます。話したことを覚えていて、関わるほど少しずつ打ち解けていきます。部屋の中（MR）でも、海辺の景色（VR）でも一緒に過ごせます。</p>
+              <div class="actions">
+                <a class="btn-link btn-x" href="https://x.com/hoge_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4zm-1.2 17.9h1.9L7.1 4.2H5.1L17 20.2z"/></svg>開発の様子を X で見る</a>
+              </div>
+              <p class="credit">© Unity Technologies Japan/UCL</p>
             </div>
           </div>
         </article>
