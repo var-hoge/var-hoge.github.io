@@ -236,14 +236,14 @@ main>section{position:relative;z-index:1}
 }
 @media (max-width:640px){.hero-cta{padding:10px 16px 10px 14px;gap:10px}.hero-cta svg{width:18px;height:18px}}
 /* ---------- 海底（PixelLab）：フッターの上に砂地と海草 ---------- */
-footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:219px;background:url("img/seabed.png?v=20261213") 0 100%/1440px 219px repeat-x;image-rendering:pixelated;pointer-events:none}
+footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:219px;background:url("img/seabed.png?v=20261213b") 0 100%/2880px 219px repeat-x;image-rendering:pixelated;pointer-events:none}
 /* ---------- 泳ぐ魚（PixelLab） ---------- */
 .fish{position:absolute;width:var(--w);height:var(--w);background:url("img/fish.png?v=20261213") calc(var(--i) * var(--w) * -1) 0/calc(var(--w) * 6) var(--w) no-repeat;
   image-rendering:pixelated;opacity:var(--o);pointer-events:none;animation:swim var(--d) linear var(--dl) infinite}
 .fish.rev{animation-name:swim-rev}
 .fish i{display:block;width:100%;height:100%}
-@keyframes swim{0%{transform:translate(-20vw,0)}25%{transform:translate(18vw,-10px)}50%{transform:translate(55vw,6px)}75%{transform:translate(90vw,-8px)}100%{transform:translate(125vw,0)}}
-@keyframes swim-rev{0%{transform:translate(125vw,0) scaleX(-1)}25%{transform:translate(90vw,8px) scaleX(-1)}50%{transform:translate(55vw,-6px) scaleX(-1)}75%{transform:translate(18vw,10px) scaleX(-1)}100%{transform:translate(-20vw,0) scaleX(-1)}}
+@keyframes swim{0%{transform:translate(-20vw,0) scaleX(-1)}25%{transform:translate(18vw,-10px) scaleX(-1)}50%{transform:translate(55vw,6px) scaleX(-1)}75%{transform:translate(90vw,-8px) scaleX(-1)}100%{transform:translate(125vw,0) scaleX(-1)}}
+@keyframes swim-rev{0%{transform:translate(125vw,0)}25%{transform:translate(90vw,8px)}50%{transform:translate(55vw,-6px)}75%{transform:translate(18vw,10px)}100%{transform:translate(-20vw,0)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.fish{display:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
