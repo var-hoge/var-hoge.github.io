@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="img/hogames_favicon_64.png">
 <link rel="apple-touch-icon" href="img/hogames_touch_icon.png">
 <style>
-@font-face{font-family:"DotGothic16";src:url("fonts/DotGothic16-sub.woff2?v=20261213") format("woff2");font-display:swap}
+@font-face{font-family:"DotGothic16";src:url("fonts/DotGothic16-sub.woff2?v=20261214") format("woff2");font-display:swap}
 :root{
   --ink:#1f2a44; --muted:#4f5d78; --faint:#8592aa;
   --night:#1f2a44; --deep:#e9f5fc; --line:#4fa6e4;
@@ -145,6 +145,10 @@ section{position:relative;padding:clamp(56px,9vw,110px) 0}
 .fishdex{--accent:#5cc6dc;--accent-ink:#13819a;--glow:rgba(92,198,220,.3)}
 .uandme{--accent:#4cc3cf;--accent-ink:#17909e;--glow:rgba(76,195,207,.3)}
 .uandme .catch{color:#de6244}
+.maidbrave{--accent:#f0b429;--accent-ink:#b4441d;--glow:rgba(240,180,41,.3)}
+.maidbrave.feature .key{background-image:url("img/maidbrave_key.png?v=20261214");background-position:center 60%;image-rendering:pixelated}
+/* めいど・ぶれいぶ：下から30%だけをぼかし、一番下は真っ白にする */
+.maidbrave.feature .key::after{background:linear-gradient(180deg,transparent 70%,rgba(255,255,255,.85) 92%,#fff 100%)}
 .uandme.feature .key{background-image:url("img/uandme_key.jpg?v=20261213");background-position:center 40%}
 /* U & Me：下から30%だけをぼかし、一番下は真っ白にする */
 .uandme.feature .key::after{background:linear-gradient(180deg,transparent 70%,rgba(255,255,255,.85) 92%,#fff 100%)}
@@ -170,6 +174,7 @@ footer{position:relative;padding:28px 0 56px;color:#3b3222;font-size:13px;backgr
   .game .icon{width:96px}
   .feature .key{aspect-ratio:16/10;background-position:62% center}
   .uandme.feature .key{background-position:48% 35%}
+  .maidbrave.feature .key{background-position:46% 60%}
   .feature .body{margin-top:-46px}
   .foot{grid-template-columns:1fr}
   .btn-store,.btn-link{flex:1 1 100%;justify-content:center}
@@ -357,6 +362,29 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:21
               </a>
               <a class="btn-link" href="https://var-hoge.github.io/yurufishdex/" target="_blank" rel="noopener">公式ページ</a>
               <div class="qr" aria-hidden="true"><img src="img/qr_fishdex.png" alt="" width="96" height="96" loading="lazy"><span>iPhone のカメラで<br>読み取ると開きます</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- めいど・ぶれいぶ -->
+        <article class="game feature maidbrave" aria-labelledby="g5">
+          <div class="key" role="img" aria-label="めいど・ぶれいぶ の画面（お城の庭に立つメイドのルルと、ほこり大王）"></div>
+          <div class="body">
+            <div class="icon"><img src="img/maidbrave_icon.png?v=20261214" alt="めいど・ぶれいぶ のアイコン" width="132" height="132" loading="lazy"></div>
+            <div>
+            <div class="badges"><span class="badge live">開発中</span><span class="badge">iPhone</span><span class="badge">横スクロールアクション</span></div>
+            <h3 id="g5">めいど・ぶれいぶ</h3>
+            <div class="en">Maid Brave</div>
+            <p class="catch">よごれた国を、<span style="display:inline-block">ピカピカに。</span></p>
+            <p class="desc">メイドのルルが、ほうきを手にお城や森、工房街を大そうじしながら進む横スクロールアクション。ほこり大王やカビの女王など、よごれを広げるボスをたおすと、ステージがピカピカによみがえります。相棒の妖精ハタキといっしょに、魔王ダストの城を目指します。</p>
+            <ul class="points">
+              <li>ほうきで戦う、メイドのアクション</li>
+              <li>お城、森、工房街、廃坑、魔王城をめぐる</li>
+              <li>ボスをたおすと、ステージがピカピカに</li>
+            </ul>
+              <div class="actions">
+                <a class="btn-link btn-x" href="https://x.com/hoge_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4zm-1.2 17.9h1.9L7.1 4.2H5.1L17 20.2z"/></svg>開発の様子を X で見る</a>
+              </div>
             </div>
           </div>
         </article>
