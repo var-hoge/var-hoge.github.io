@@ -18,7 +18,7 @@
 <style>
 @font-face{font-family:"DotGothic16";src:url("fonts/DotGothic16-sub.woff2?v=20261214") format("woff2");font-display:swap}
 /* プードルリバーシの紹介文で増えた文字だけを入れた追加分 */
-@font-face{font-family:"DotGothic16";src:url("fonts/DotGothic16-sub2.woff2?v=20261220") format("woff2");font-display:swap;unicode-range:U+306C,U+3079,U+30AA,U+30B0,U+4E92,U+4F7F,U+53F0,U+56DE,U+5BFE,U+5F37,U+6BB5,U+8336,U+8FD4,U+9078,U+968E,U+9854,U+99D2,U+9CF4,U+9ED2}
+@font-face{font-family:"DotGothic16";src:url("fonts/DotGothic16-sub2.woff2?v=20261220b") format("woff2");font-display:swap;unicode-range:U+3079,U+30B0,U+4E92,U+4F7F,U+5339,U+53F0,U+56DE,U+5BFE,U+5F37,U+6311,U+8336,U+8FD4,U+9806,U+9854,U+99D2,U+9CF4,U+9ED2}
 :root{
   --ink:#1f2a44; --muted:#4f5d78; --faint:#8592aa;
   --night:#1f2a44; --deep:#e9f5fc; --line:#4fa6e4;
@@ -153,7 +153,7 @@ section{position:relative;padding:clamp(56px,9vw,110px) 0}
 .maidbrave.feature .key::after{background:linear-gradient(180deg,transparent 70%,rgba(255,255,255,.85) 92%,#fff 100%)}
 .poodlereversi{--accent:#5fcf9f;--accent-ink:#1f8a6e;--glow:rgba(95,207,159,.3)}
 .poodlereversi .catch{color:#d9577a}
-.poodlereversi.feature .key{background-image:url("img/poodlereversi_key.jpg?v=20261220");background-position:center 30%}
+.poodlereversi.feature .key{background-image:url("img/poodlereversi_key.jpg?v=20261220b");background-position:center 30%}
 /* プードルリバーシ：下から30%だけをぼかし、一番下は真っ白にする */
 .poodlereversi.feature .key::after{background:linear-gradient(180deg,transparent 70%,rgba(255,255,255,.85) 92%,#fff 100%)}
 .uandme.feature .key{background-image:url("img/uandme_key.jpg?v=20261213");background-position:center 40%}
@@ -407,10 +407,10 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:21
             <h3 id="g6">プードルリバーシ</h3>
             <div class="en">Poodle Reversi</div>
             <p class="catch">もふもふのプードルで、<span style="display:inline-block">いつものリバーシ。</span></p>
-            <p class="desc">駒がプードルの顔になったリバーシ。駒を置くと「わんっ」と鳴き、はさまれた駒はくるっと回ってひっくり返ります。ルールはおなじみのリバーシそのまま。CPU の強さは Lv1 から Lv50 までの50段階。1台の iPhone を交互に使って、ふたりで対戦することもできます。</p>
+            <p class="desc">駒がプードルの顔になったリバーシ。駒を置くと「わんっ」と鳴き、はさまれた駒はくるっと回ってひっくり返ります。ルールはおなじみのリバーシそのまま。1匹目から50匹目まで、だんだん強くなるプードルたちに順番に挑戦していきます。1台の iPhone を交互に使って、ふたりで対戦することもできます。</p>
             <ul class="points">
               <li>白・黒・茶色・グレー、4色のプードル</li>
-              <li>50段階の強さから選べる CPU 対戦</li>
+              <li>だんだん強くなる、50匹の対戦相手</li>
               <li>1台の iPhone で遊べる2人対戦</li>
             </ul>
               <div class="actions">
