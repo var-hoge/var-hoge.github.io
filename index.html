@@ -155,8 +155,11 @@ section{position:relative;padding:clamp(56px,9vw,110px) 0}
 .lulu{--k:1;--w:calc(167px * var(--k));position:relative;align-self:end;justify-self:center;width:var(--w);height:calc(235px * var(--k));background:url("img/lulu_wind.png?v=20261222") 0 0/calc(var(--w) * 8) 100% no-repeat;image-rendering:pixelated;animation:lulu 1.2s steps(8) infinite}
 .lulu::before{content:"";position:absolute;z-index:-1;left:36%;right:-3%;bottom:-6px;height:16px;background:radial-gradient(closest-side,rgba(31,42,68,.2),transparent)}
 @keyframes lulu{to{background-position-x:calc(var(--w) * -8)}}
-@media (min-width:641px){.maidbrave .body{grid-template-columns:auto 1fr auto}}
-@media (min-width:1000px){.lulu{--k:2}}
+/* 水底の少女：静かに風を受ける澪の立ち絵（作りはルルと同じ） */
+.mio{--k:1;--w:calc(98px * var(--k));position:relative;align-self:end;justify-self:center;width:var(--w);height:calc(229px * var(--k));background:url("img/mio_wind.png?v=20261223") 0 0/calc(var(--w) * 8) 100% no-repeat;image-rendering:pixelated;animation:lulu 1.6s steps(8) infinite}
+.mio::before{content:"";position:absolute;z-index:-1;left:-4%;right:22%;bottom:-6px;height:16px;background:radial-gradient(closest-side,rgba(31,42,68,.2),transparent)}
+@media (min-width:641px){.minasoko .body,.maidbrave .body{grid-template-columns:auto 1fr auto}}
+@media (min-width:1000px){.lulu,.mio{--k:2}}
 .poodlereversi{--accent:#5fcf9f;--accent-ink:#1f8a6e;--glow:rgba(95,207,159,.3)}
 .poodlereversi .catch{color:#d9577a}
 .poodlereversi.feature .key{background-image:url("img/poodlereversi_key.jpg?v=20261220c");background-position:center 45%}
@@ -335,6 +338,7 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:21
                 <div class="qr" aria-hidden="true"><img src="img/qr_minasoko.png" alt="" width="96" height="96" loading="lazy"><span>iPhone のカメラで<br>読み取ると開きます</span></div>
               </div>
             </div>
+            <div class="mio" role="img" aria-label="白いレインコート姿で、静かに風を受けて立つ澪"></div>
           </div>
         </article>
 
