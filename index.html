@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HoGames</title>
-<meta name="description" content="日々に灯る、ひととき。HoGames は、ふとした瞬間に思い出すゲームを個人で開発しています。iPhone 向けに『水底の少女』『影の街』『ゆるっと釣り図鑑』『プードルリバーシ』を配信中、Meta Quest 向けに『U &amp; Me』を開発中です。">
+<meta name="description" content="日々に灯る、ひととき。HoGames は、ふとした瞬間に思い出すゲームを個人で開発しています。iPhone 向けに『水底の少女』『影の街』『ゆるっと釣り図鑑』『プードルリバーシ』を配信中、PC 向けに『禍津鬼姫』、Meta Quest 向けに『U &amp; Me』を開発中です。">
 <meta name="theme-color" content="#8fcdf3">
 <meta name="apple-itunes-app" content="app-id=6842220963">
 <meta property="og:type" content="website">
 <meta property="og:title" content="HoGames — 日々に灯る、ひととき。">
-<meta property="og:description" content="ふとした瞬間に、思い出すゲームを。iPhone 向けに『水底の少女』『影の街』『ゆるっと釣り図鑑』『プードルリバーシ』を配信中、Meta Quest 向けに『U &amp; Me』を開発中です。">
+<meta property="og:description" content="ふとした瞬間に、思い出すゲームを。iPhone 向けに『水底の少女』『影の街』『ゆるっと釣り図鑑』『プードルリバーシ』を配信中、PC 向けに『禍津鬼姫』、Meta Quest 向けに『U &amp; Me』を開発中です。">
 <meta property="og:image" content="img/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="img/hogames_favicon_32.png">
@@ -19,6 +19,8 @@
 @font-face{font-family:"DotGothic16";src:url("fonts/DotGothic16-sub.woff2?v=20261214") format("woff2");font-display:swap}
 /* プードルリバーシの紹介文で増えた文字だけを入れた追加分 */
 @font-face{font-family:"DotGothic16";src:url("fonts/DotGothic16-sub2.woff2?v=20261220b") format("woff2");font-display:swap;unicode-range:U+3079,U+30B0,U+4E92,U+4F7F,U+5339,U+53F0,U+56DE,U+5BFE,U+5F37,U+6311,U+8336,U+8FD4,U+9806,U+9854,U+99D2,U+9CF4,U+9ED2}
+/* 禍津鬼姫の紹介文で増えた文字だけを入れた追加分 */
+@font-face{font-family:"DotGothic16";src:url("fonts/DotGothic16-sub3.woff2?v=20261227") format("woff2");font-display:swap;unicode-range:U+308D,U+30AA,U+30D9,U+516D,U+5200,U+5236,U+53D7,U+59EB,U+5A18,U+5F8C,U+6280,U+6483,U+6575,U+65AC,U+6700,U+6D25,U+7236,U+798D,U+8D85,U+9023,U+95C7,U+9A0E,U+9B3C,U+9ECE}
 :root{
   --ink:#1f2a44; --muted:#4f5d78; --faint:#8592aa;
   --night:#1f2a44; --deep:#e9f5fc; --line:#4fa6e4;
@@ -158,8 +160,16 @@ section{position:relative;padding:clamp(56px,9vw,110px) 0}
 /* 水底の少女：静かに風を受ける澪の立ち絵（作りはルルと同じ） */
 .mio{--k:1;--w:calc(98px * var(--k));position:relative;align-self:end;justify-self:center;width:var(--w);height:calc(229px * var(--k));background:url("img/mio_wind.png?v=20261223") 0 0/calc(var(--w) * 8) 100% no-repeat;image-rendering:pixelated;animation:lulu 1.6s steps(8) infinite}
 .mio::before{content:"";position:absolute;z-index:-1;left:-4%;right:22%;bottom:-6px;height:16px;background:radial-gradient(closest-side,rgba(31,42,68,.2),transparent)}
-@media (min-width:641px){.minasoko .body,.maidbrave .body{grid-template-columns:auto 1fr auto}}
-@media (min-width:1000px){.lulu,.mio{--k:2}}
+/* 禍津鬼姫：下のほうだけをぼかし、一番下は真っ白にする */
+.magatsukihime{--accent:#d9304f;--accent-ink:#9c1436;--glow:rgba(217,48,79,.3)}
+.magatsukihime.feature .key{background-image:url("img/magatsukihime_key.png?v=20261227");background-position:50% center}
+.magatsukihime.feature .key::after{background:linear-gradient(180deg,transparent 76%,rgba(255,255,255,.85) 94%,#fff 100%)}
+/* 禍津鬼姫：風に髪と着物をなびかせる黎の立ち絵（作りはルルと同じ。16コマ） */
+.kuroi{--k:1;--w:calc(189px * var(--k));position:relative;align-self:end;justify-self:center;width:var(--w);height:calc(247px * var(--k));background:url("img/kuroi_wind.png?v=20261227") 0 0/calc(var(--w) * 16) 100% no-repeat;image-rendering:pixelated;animation:kuroi 1.67s steps(16) infinite}
+.kuroi::before{content:"";position:absolute;z-index:-1;left:32%;right:32%;bottom:-6px;height:16px;background:radial-gradient(closest-side,rgba(31,42,68,.2),transparent)}
+@keyframes kuroi{to{background-position-x:calc(var(--w) * -16)}}
+@media (min-width:641px){.minasoko .body,.maidbrave .body,.magatsukihime .body{grid-template-columns:auto 1fr auto}}
+@media (min-width:1000px){.lulu,.mio,.kuroi{--k:2}}
 .poodlereversi{--accent:#5fcf9f;--accent-ink:#1f8a6e;--glow:rgba(95,207,159,.3)}
 .poodlereversi .catch{color:#d9577a}
 .poodlereversi.feature .key{background-image:url("img/poodlereversi_key.jpg?v=20261220c");background-position:center 45%}
@@ -411,6 +421,30 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:21
           </div>
         </article>
 
+        <!-- 禍津鬼姫 -->
+        <article class="game feature magatsukihime" aria-labelledby="g7">
+          <div class="key" role="img" aria-label="禍津鬼姫 の戦いの場面（火山の国で、金づちを振りかぶる大鬼に斬りかかる黎）"></div>
+          <div class="body">
+            <div class="icon"><img src="img/magatsukihime_icon.png?v=20261227" alt="禍津鬼姫 のアイコン" width="132" height="132" loading="lazy"></div>
+            <div>
+            <div class="badges"><span class="badge live">開発中</span><span class="badge">PC</span><span class="badge">一騎打ちアクション</span></div>
+            <h3 id="g7">禍津鬼姫</h3>
+            <div class="en">まがつきひめ / Magatsu Kihime</div>
+            <p class="catch">父を超えて、<span style="display:inline-block">最強の女王へ。</span></p>
+            <p class="desc">闇の鬼の王の娘、黎（くろい）が、刀と闇のオーラで強敵に挑む一騎打ちアクション。相手の動きを読み、受け流しですきを作り、連撃と大技をたたきこみます。鬼の国をめぐって強くなり、最後は父である闇の王と戦います。</p>
+            <ul class="points">
+              <li>動きを読んで戦う、大きな鬼との一騎打ち</li>
+              <li>六連撃、受け流し、闇をまとうため斬り</li>
+              <li>戦うほど強くなる、レベルアップ制</li>
+            </ul>
+              <div class="actions">
+                <a class="btn-link btn-x" href="https://x.com/hoge_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4zm-1.2 17.9h1.9L7.1 4.2H5.1L17 20.2z"/></svg>開発の様子を X で見る</a>
+              </div>
+            </div>
+            <div class="kuroi" role="img" aria-label="刀を持ち、風に髪と着物をなびかせて立つ黎"></div>
+          </div>
+        </article>
+
         <!-- めいど・ぶれいぶ -->
         <article class="game feature maidbrave" aria-labelledby="g5">
           <div class="key" role="img" aria-label="めいど・ぶれいぶ の画面（お城の庭に立つメイドのルルと、ほこり大王）"></div>
@@ -463,7 +497,7 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:21
     <div class="wrap">
       <div class="sec-head"><h2>開発者について</h2><span>ABOUT</span></div>
       <div class="about">
-        <p>HoGames は、iPhone と Meta Quest 向けのゲームを個人で開発しています。</p>
+        <p>HoGames は、iPhone、PC、Meta Quest 向けのゲームを個人で開発しています。</p>
         <p>いそがしい毎日の中に、ほっと息をつけるひとときを。水底に映る町をめぐったり、ネコとのんびり釣りをしたり、そばにいるパートナーと言葉を交わしたり。遊び終えたあとも、ふとした瞬間に思い出してもらえるゲームをつくっています。</p>
         <p>新作の情報や開発のようすは X で発信しています。</p>
         <a class="x-link" href="https://x.com/hoge_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4zm-1.2 17.9h1.9L7.1 4.2H5.1L17 20.2z"/></svg>@hoge_games をフォロー</a>
