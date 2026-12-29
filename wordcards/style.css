@@ -15,5 +15,5 @@ th { background: var(--bg); }
 .icon { display: block; width: 112px; height: 112px; border-radius: 24px; margin: 0 0 16px; }
 nav, footer { max-width: 720px; margin: 0 auto; padding: 16px; font-size: .92rem; }
 nav { padding-bottom: 0; }
-nav a { margin-right: 16px; }
+nav a { display: inline-block; margin-right: 16px; }
 footer { padding-top: 0; color: var(--sub); }
