@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HoGames</title>
-<meta name="description" content="日々に灯る、ひととき。HoGames は、ふとした瞬間に思い出すゲームを個人で開発しています。iPhone 向けに『水底の少女』『影の街』『ゆるっと釣り図鑑』『プードルリバーシ』を配信中、PC 向けに『禍津鬼姫』、Meta Quest 向けに『U &amp; Me』を開発中です。">
+<meta name="description" content="日々に灯る、ひととき。HoGames は、ふとした瞬間に思い出すゲームを個人で開発しています。iPhone 向けに『めいど・ぶれいぶ』『プードルリバーシ』『水底の少女』『影の街』『ゆるっと釣り図鑑』を配信中、PC 向けに『禍津鬼姫』、Meta Quest 向けに『U &amp; Me』を開発中です。">
 <meta name="theme-color" content="#8fcdf3">
-<meta name="apple-itunes-app" content="app-id=6842220963">
+<meta name="apple-itunes-app" content="app-id=6849831934">
 <meta property="og:type" content="website">
 <meta property="og:title" content="HoGames — 日々に灯る、ひととき。">
-<meta property="og:description" content="ふとした瞬間に、思い出すゲームを。iPhone 向けに『水底の少女』『影の街』『ゆるっと釣り図鑑』『プードルリバーシ』を配信中、PC 向けに『禍津鬼姫』、Meta Quest 向けに『U &amp; Me』を開発中です。">
+<meta property="og:description" content="ふとした瞬間に、思い出すゲームを。iPhone 向けに『めいど・ぶれいぶ』『プードルリバーシ』『水底の少女』『影の街』『ゆるっと釣り図鑑』を配信中、PC 向けに『禍津鬼姫』、Meta Quest 向けに『U &amp; Me』を開発中です。">
 <meta property="og:image" content="img/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="img/hogames_favicon_32.png">
@@ -21,6 +21,8 @@
 @font-face{font-family:"DotGothic16";src:url("fonts/DotGothic16-sub2.woff2?v=20261220b") format("woff2");font-display:swap;unicode-range:U+3079,U+30B0,U+4E92,U+4F7F,U+5339,U+53F0,U+56DE,U+5BFE,U+5F37,U+6311,U+8336,U+8FD4,U+9806,U+9854,U+99D2,U+9CF4,U+9ED2}
 /* 禍津鬼姫の紹介文で増えた文字だけを入れた追加分 */
 @font-face{font-family:"DotGothic16";src:url("fonts/DotGothic16-sub3.woff2?v=20261227") format("woff2");font-display:swap;unicode-range:U+308D,U+30AA,U+30D9,U+516D,U+5200,U+5236,U+53D7,U+59EB,U+5A18,U+5F8C,U+6280,U+6483,U+6575,U+65AC,U+6700,U+6D25,U+7236,U+798D,U+8D85,U+9023,U+95C7,U+9A0E,U+9B3C,U+9ECE}
+/* めいど・ぶれいぶの紹介文で増えた文字だけを入れた追加分 */
+@font-face{font-family:"DotGothic16";src:url("fonts/DotGothic16-sub4.woff?v=20261230") format("woff");font-display:swap;unicode-range:U+30A8,U+30EF,U+5192,U+52A9,U+5897,U+884C,U+8CB7,U+967A}
 :root{
   --ink:#1f2a44; --muted:#4f5d78; --faint:#8592aa;
   --night:#1f2a44; --deep:#e9f5fc; --line:#4fa6e4;
@@ -186,11 +188,9 @@ section{position:relative;padding:clamp(56px,9vw,110px) 0}
 
 /* フッター */
 footer{position:relative;padding:28px 0 56px;color:#3b3222;font-size:13px;background:#fee2b3}
-.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.foot h4{margin:0 0 6px;font-weight:400;color:#2a2418;font-size:14px}
-.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.foot a{text-decoration:none}
-.foot a:hover{color:#2a2418;text-decoration:underline}
+.foot{margin:0;font-size:14px}
+.foot a{color:#2a2418}
+.foot a:hover{text-decoration:none}
 .copy{margin-top:30px;color:#6b5a3e}
 
 /* ---------- スマホ ---------- */
@@ -203,7 +203,6 @@ footer{position:relative;padding:28px 0 56px;color:#3b3222;font-size:13px;backgr
   .maidbrave.feature .key{background-position:46% 60%}
   .poodlereversi.feature .key{background-position:50% 45%}
   .feature .body{margin-top:-46px}
-  .foot{grid-template-columns:1fr}
   .btn-store,.btn-link{flex:1 1 100%;justify-content:center}
   .hero{--bx:38%}
 }
@@ -289,7 +288,7 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:21
     <nav class="nav" aria-label="メニュー">
       <a href="#games">ゲーム</a>
       <a href="#about">開発者について</a>
-      <a href="#contact">サポート</a>
+      <a href="support.html">サポート</a>
       <a class="x-link" href="https://x.com/hoge_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4zm-1.2 17.9h1.9L7.1 4.2H5.1L17 20.2z"/></svg>@hoge_games</a>
     </nav>
     <a class="x-link top-x" href="https://x.com/hoge_games" target="_blank" rel="noopener" aria-label="X（@hoge_games）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4zm-1.2 17.9h1.9L7.1 4.2H5.1L17 20.2z"/></svg>フォロー</a>
@@ -311,7 +310,7 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:21
   <div class="hero-water" aria-hidden="true"></div>
   <div class="hero-reflect" aria-hidden="true"><img src="img/hogames_logo.png?v=20261212" alt="" width="106" height="29"></div>
   <div class="hero-glow" aria-hidden="true"></div>
-  <a class="hero-cta" href="https://apps.apple.com/jp/app/%E6%B0%B4%E5%BA%95%E3%81%AE%E5%B0%91%E5%A5%B3/id6842220963" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span><small>新作・基本無料</small>水底の少女を無料で遊ぶ</span><i aria-hidden="true">→</i></a>
+  <a class="hero-cta" href="https://apps.apple.com/jp/app/%E3%82%81%E3%81%84%E3%81%A9-%E3%81%B6%E3%82%8C%E3%81%84%E3%81%B6/id6849831934" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span><small>新作・基本無料</small>めいど・ぶれいぶを無料で遊ぶ</span><i aria-hidden="true">→</i></a>
   <a class="dive" href="#games">ほかのゲームも見る<b></b></a>
 </div>
 
@@ -346,13 +345,41 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:21
           </div>
         </article>
 
+        <!-- めいど・ぶれいぶ -->
+        <article class="game feature maidbrave" aria-labelledby="g5">
+          <div class="key" role="img" aria-label="めいど・ぶれいぶ の画面（お城の庭に立つメイドのルルと、ほこり大王）"></div>
+          <div class="body">
+            <div class="icon"><img src="img/maidbrave_icon.png?v=20261214" alt="めいど・ぶれいぶ のアイコン" width="132" height="132" loading="lazy"></div>
+            <div>
+            <div class="badges"><span class="badge live">新作・配信中</span><span class="badge">iPhone</span><span class="badge">基本無料</span><span class="badge">横スクロールアクション</span></div>
+            <h3 id="g5">めいど・ぶれいぶ</h3>
+            <div class="en">Maid Brave</div>
+            <p class="catch">さらわれた姫さまを、<span style="display:inline-block">ほうき1本で</span><span style="display:inline-block">助けに行こう。</span></p>
+            <p class="desc">さらわれた姫さまを助けるため、メイドのルルが大冒険。ボスをたおすと、よごれたステージがピカピカによみがえる、ドット絵の横スクロールアクションです。</p>
+            <ul class="points">
+              <li>全5ワールド、15ステージ</li>
+              <li>レベルアップで増える、ほうきのわざ</li>
+              <li>コインで買える、ほうきやエプロン</li>
+            </ul>
+              <div class="actions">
+                <a class="btn-store" href="https://apps.apple.com/jp/app/%E3%82%81%E3%81%84%E3%81%A9-%E3%81%B6%E3%82%8C%E3%81%84%E3%81%B6/id6849831934" aria-label="めいど・ぶれいぶを App Store で無料で遊んでみる" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+                  <span><small>App Store で</small>無料で遊んでみる</span>
+                </a>
+                <div class="qr" aria-hidden="true"><img src="img/qr_maidbrave.png" alt="" width="96" height="96" loading="lazy"><span>iPhone のカメラで<br>読み取ると開きます</span></div>
+              </div>
+            </div>
+            <div class="lulu" role="img" aria-label="ほうきを持ち、風に髪とエプロンをなびかせて立つルル"></div>
+          </div>
+        </article>
+
         <!-- プードルリバーシ -->
         <article class="game feature poodlereversi" aria-labelledby="g6">
           <div class="key" role="img" aria-label="プードルリバーシ のロゴと白・黒・茶色・グレーのプードルの駒、草原と青空、ゲーム画面"></div>
           <div class="body">
             <div class="icon"><img src="img/poodlereversi_icon.png?v=20261220" alt="プードルリバーシ のアイコン" width="132" height="132" loading="lazy"></div>
             <div>
-            <div class="badges"><span class="badge live">新作・配信中</span><span class="badge">iPhone</span><span class="badge">基本無料</span><span class="badge">ボードゲーム</span></div>
+            <div class="badges"><span class="badge live">配信中</span><span class="badge">iPhone</span><span class="badge">基本無料</span><span class="badge">ボードゲーム</span></div>
             <h3 id="g6">プードルリバーシ</h3>
             <div class="en">Poodle Reversi</div>
             <p class="catch">もふもふのプードルで、<span style="display:inline-block">いつものリバーシ。</span></p>
@@ -379,7 +406,7 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:21
           <div class="body">
             <div class="icon"><img src="img/minasoko_icon.png" alt="水底の少女のアイコン" width="132" height="132"></div>
             <div>
-              <div class="badges"><span class="badge live">新作・配信中</span><span class="badge">iPhone</span><span class="badge">基本無料</span><span class="badge">日本語 / English</span></div>
+              <div class="badges"><span class="badge live">配信中</span><span class="badge">iPhone</span><span class="badge">基本無料</span><span class="badge">日本語 / English</span></div>
               <h3 id="g1">水底の少女</h3>
               <div class="en">The Girl Beneath the Water</div>
               <p class="catch">水面をはさんで、ふたつの世界。</p>
@@ -395,7 +422,6 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:21
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
                   <span><small>App Store で</small>無料で遊んでみる</span>
                 </a>
-                <a class="btn-link" href="https://var-hoge.github.io/minasoko/" target="_blank" rel="noopener">公式ページ</a>
                 <div class="qr" aria-hidden="true"><img src="img/qr_minasoko.png" alt="" width="96" height="96" loading="lazy"><span>iPhone のカメラで<br>読み取ると開きます</span></div>
               </div>
             </div>
@@ -418,7 +444,6 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:21
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
                 <span><small>App Store で</small>無料で遊んでみる</span>
               </a>
-              <a class="btn-link" href="https://var-hoge.github.io/townofshadows/" target="_blank" rel="noopener">公式ページ</a>
               <div class="qr" aria-hidden="true"><img src="img/qr_shadows.png" alt="" width="96" height="96" loading="lazy"><span>iPhone のカメラで<br>読み取ると開きます</span></div>
             </div>
           </div>
@@ -439,33 +464,8 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:21
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
                 <span><small>App Store で</small>無料で遊んでみる</span>
               </a>
-              <a class="btn-link" href="https://var-hoge.github.io/yurufishdex/" target="_blank" rel="noopener">公式ページ</a>
               <div class="qr" aria-hidden="true"><img src="img/qr_fishdex.png" alt="" width="96" height="96" loading="lazy"><span>iPhone のカメラで<br>読み取ると開きます</span></div>
             </div>
-          </div>
-        </article>
-
-        <!-- めいど・ぶれいぶ -->
-        <article class="game feature maidbrave" aria-labelledby="g5">
-          <div class="key" role="img" aria-label="めいど・ぶれいぶ の画面（お城の庭に立つメイドのルルと、ほこり大王）"></div>
-          <div class="body">
-            <div class="icon"><img src="img/maidbrave_icon.png?v=20261214" alt="めいど・ぶれいぶ のアイコン" width="132" height="132" loading="lazy"></div>
-            <div>
-            <div class="badges"><span class="badge live">開発中</span><span class="badge">iPhone</span><span class="badge">横スクロールアクション</span></div>
-            <h3 id="g5">めいど・ぶれいぶ</h3>
-            <div class="en">Maid Brave</div>
-            <p class="catch">よごれた国を、<span style="display:inline-block">ピカピカに。</span></p>
-            <p class="desc">メイドのルルが、ほうきを手にお城や森、工房街を大そうじしながら進む横スクロールアクション。ほこり大王やカビの女王など、よごれを広げるボスをたおすと、ステージがピカピカによみがえります。相棒の妖精ハタキといっしょに、魔王ダストの城を目指します。</p>
-            <ul class="points">
-              <li>ほうきで戦う、メイドのアクション</li>
-              <li>お城、森、工房街、廃坑、魔王城をめぐる</li>
-              <li>ボスをたおすと、ステージがピカピカに</li>
-            </ul>
-              <div class="actions">
-                <a class="btn-link btn-x" href="https://x.com/hoge_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4zm-1.2 17.9h1.9L7.1 4.2H5.1L17 20.2z"/></svg>開発の様子を X で見る</a>
-              </div>
-            </div>
-            <div class="lulu" role="img" aria-label="ほうきを持ち、風に髪とエプロンをなびかせて立つルル"></div>
           </div>
         </article>
 
@@ -508,20 +508,7 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:21
 
 <footer id="contact">
   <div class="wrap">
-    <div class="foot">
-      <div>
-        <h4>水底の少女</h4>
-        <ul><li><a href="https://var-hoge.github.io/minasoko/support.html">サポート・お問い合わせ</a></li><li><a href="https://var-hoge.github.io/minasoko/privacy.html">プライバシーポリシー</a></li></ul>
-      </div>
-      <div>
-        <h4>影の街</h4>
-        <ul><li><a href="https://var-hoge.github.io/townofshadows/support.html">サポート・お問い合わせ</a></li><li><a href="https://var-hoge.github.io/townofshadows/privacy.html">プライバシーポリシー</a></li></ul>
-      </div>
-      <div>
-        <h4>ゆるっと釣り図鑑</h4>
-        <ul><li><a href="https://var-hoge.github.io/yurufishdex/support.html">サポート・お問い合わせ</a></li><li><a href="https://var-hoge.github.io/yurufishdex/privacy.html">プライバシーポリシー</a></li></ul>
-      </div>
-    </div>
+    <p class="foot"><a href="support.html">サポート・プライバシーポリシー</a></p>
     <p class="copy"><a class="x-link" href="https://x.com/hoge_games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4zm-1.2 17.9h1.9L7.1 4.2H5.1L17 20.2z"/></svg>@hoge_games</a></p>
     <p class="copy" style="margin-top:8px">© 2026 HoGames　／　フォント：DotGothic16（SIL Open Font License）</p>
   </div>
